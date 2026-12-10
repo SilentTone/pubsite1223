@@ -1,7 +1,7 @@
 import { MongoClient } from "mongodb";
 
 const uri = process.env.MONGODB_URI;
-if (!uri) throw new Error("Please add MONGODB_URI to .env.local");
+if (!uri) throw new Error("ENV_VAR_ERROR(自分で書いた自分で)");
 
 let client: MongoClient;
 let clientPromise: Promise<MongoClient>;
