@@ -1,36 +1,48 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+公開デプロイリンク: [Pubsite](https://pubsitedev.vercel.app/)
 
-First, run the development server:
+## ページコンセプト
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+# これは以前に思いついたオリジナルのアイデアです。コンセプトは非常にシンプルで、アーティストや未経験のユーザーを保護するための追加的な指標です。
+# 複雑な問題に対する、可能な限りシンプルな解決策です。
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+これは認証済みユーザーによる投票システムで、シンプルなデータベースにユーザーデータ（ユーザー名とログイン情報）を保存し、それとは別に投票データ（link、votecount、yes、no、votedusers）を保存します。サインインしたユーザーは自身のリンクを追加でき、新しいリンクを投稿する際に最初の投票を投じることができます。重複チェックは含まれていますが、リンクの変換（正規化）は省略しています。これはプロトタイプであり、後で対応するかもしれません。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+テスト用ユーザー名（テスト目的のため、パスワードとユーザー名は同じです）:
+- test123
+- test1234
+- test12345
+- test123456
+- test1234567
+- test12345678
+- test123456789
+- test1234567890
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### ログイン
 
-## Learn More
+ログインシステムはパスワードハッシュ化に bcrypt を使用しています。データベース内ではパスワードはハッシュとして保存されます。ログインシステムは以前のプロジェクトから流用し、データベースは再構築しました。
 
-To learn more about Next.js, take a look at the following resources:
+### サービスと依存関係
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Next.js 16
+- Auth.js v5（NextAuth）
+- MongoDB Atlas
+- パスワードハッシュ化のための bcryptjs
+- デプロイのための Vercel
+- CI（lint、test、build）のための GitHub Actions
+- テストのための Jest + React Testing Library
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 保存されたリンク
 
-## Deploy on Vercel
+保存されたすべてのリンクは公開されており、ユーザー入力によるものです。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 機能
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 1ユーザーにつき1票、および永続セッション（JWT）
+- 言語切り替えは追加ライブラリを使わず、React と辞書で実装（ページリロードを防ぐため）
+- 判定関数（Yes から No まで、中間点3つ）は、ユーザー投票カウンターと「yes」カウンターの割合関係を用いて計算されます
+
+### 注記
+
+すべてのアカウントはテスト目的のみです。この特定のインスタンスでは、登録機能は実装されておらず、予定もありません。
