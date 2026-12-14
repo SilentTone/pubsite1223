@@ -2,6 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
 import { auth } from "@/auth";
 
+type LinkDoc = {
+  link: string;
+  votecount: number;
+  yes: number;
+  no: number;
+  votedusers: string[];
+};
+
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.name)
@@ -17,14 +25,12 @@ export async function POST(req: NextRequest) {
 
   const username = session.user.name;
   const client = await clientPromise;
-  const col = client.db().collection("links");
+  const col = client.db().collection<LinkDoc>("links");
 
-  // Does the link exist at all?
   const exists = await col.findOne({ link }, { projection: { _id: 1 } });
   if (!exists)
     return NextResponse.json({ error: "link not found" }, { status: 404 });
 
-  // Atomic: only increment if this user hasn't voted yet
   const result = await col.updateOne(
     { link, votedusers: { $ne: username } },
     {
