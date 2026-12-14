@@ -14,7 +14,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+    root: __dirname,
   },
 };
 
 export default nextConfig;
+

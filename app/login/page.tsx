@@ -26,7 +26,7 @@ export default function LoginPage() {
       if (res?.error) {
         setError("ユーザー名またはパスワードが正しくありません");
       } else {
-        router.push("/dashboard");
+        router.push("/");
         router.refresh();
       }
     } finally {
