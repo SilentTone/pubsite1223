@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb";
 import { auth } from "@/auth";
+import { MongoServerError } from "mongodb";
 
 export async function POST(req: NextRequest) {
   const session = await auth();
@@ -20,9 +21,10 @@ export async function POST(req: NextRequest) {
       votedusers: [session.user.name],
     });
     return NextResponse.json({ ok: true });
-  } catch (e: any) {
-    if (e.code === 11000)
-      return NextResponse.json({ error: "exists" }, { status: 409 });
-    throw e;
+ } catch (e: unknown) {
+  if (e instanceof MongoServerError && e.code === 11000) {
+    return NextResponse.json({ error: "exists" }, { status: 409 });
   }
+  throw e;
+}
 }
