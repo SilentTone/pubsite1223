@@ -40,20 +40,22 @@ export default function LoginPage() {
         <header className="login-header">
           <h1>テストユーザー:</h1>
         </header>
-        <ul style={{ listStyleType: "square" }}>
+        <div className="testuser-field">
+          <ul style={{ listStyleType: "square" }}>
           <li>test123</li>
           <li>test1234</li>
           <li>test12345</li>
           <li>test123456</li>
-        </ul>
-        <ul style={{ listStyleType: "square" }}>
+          </ul>
+          <ul style={{ listStyleType: "square" }}>
           <li>test1234567</li>
           <li>test12345678</li>
           <li>test123456789</li>
           <li>test1234567890</li>
-        </ul>
+          </ul>
+        </div>
         <header className="login-header">
-          <h2>ユーザー名とパスワードは同じです</h2>
+          <p>ユーザー名とパスワードは同じです</p>
         </header>
         <img src="/AssetEmoji.png" width={48} height={48}/>
       </div>
