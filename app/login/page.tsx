@@ -36,6 +36,27 @@ export default function LoginPage() {
 
   return (
     <main className="login-shell">
+      <div className="login-card">
+        <header className="login-header">
+          <h1>テストユーザー:</h1>
+        </header>
+        <ul style={{ listStyleType: "square" }}>
+          <li>test123</li>
+          <li>test1234</li>
+          <li>test12345</li>
+          <li>test123456</li>
+        </ul>
+        <ul style={{ listStyleType: "square" }}>
+          <li>test1234567</li>
+          <li>test12345678</li>
+          <li>test123456789</li>
+          <li>test1234567890</li>
+        </ul>
+        <header className="login-header">
+          <h2>ユーザー名とパスワードは同じです</h2>
+        </header>
+        <img src="/AssetEmoji.png" width={48} height={48}/>
+      </div>
       <form className="login-card" onSubmit={handleSubmit}>
         <header className="login-header">
           <h1>ログイン</h1>
