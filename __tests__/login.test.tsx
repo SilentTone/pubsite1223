@@ -10,13 +10,13 @@ jest.mock('next/navigation', () => ({
 }))
 
 describe('LoginPage', () => {
-  it('renders username and password fields', () => {
+  it('ユーザー名とパスワードの入力欄を表示する', () => {
     render(<LoginPage />)
     expect(screen.getByLabelText('ユーザー名')).toBeInTheDocument()
     expect(screen.getByLabelText('パスワード')).toBeInTheDocument()
   })
 
-  it('renders the submit button', () => {
+  it('ログインボタンを表示する', () => {
     render(<LoginPage />)
     expect(screen.getByRole('button', { name: 'ログイン' })).toBeInTheDocument()
   })

@@ -1,23 +1,23 @@
 import { getVerdict } from '@/lib/verdict'
 
 describe('getVerdict', () => {
-  it('returns yesHigh above 80%', () => {
+  it('80% を超える場合は yesHigh を返す', () => {
     expect(getVerdict(81).key).toBe('yesHigh')
     expect(getVerdict(81).cls).toBe('green')
   })
-  it('returns yesMid from 59 to 80%', () => {
+  it('59% から 80% の場合は yesMid を返す', () => {
     expect(getVerdict(59).key).toBe('yesMid')
     expect(getVerdict(80).key).toBe('yesMid')
   })
-  it('returns uncertain from 41 to 58%', () => {
+  it('41% から 58% の場合は uncertain を返す', () => {
     expect(getVerdict(41).key).toBe('uncertain')
     expect(getVerdict(58).key).toBe('uncertain')
   })
-  it('returns noMid from 20 to 40%', () => {
+  it('20% から 40% の場合は noMid を返す', () => {
     expect(getVerdict(20).key).toBe('noMid')
     expect(getVerdict(40).key).toBe('noMid')
   })
-  it('returns noLow below 20%', () => {
+  it('20% 未満の場合は noLow を返す', () => {
     expect(getVerdict(19).key).toBe('noLow')
     expect(getVerdict(0).key).toBe('noLow')
   })

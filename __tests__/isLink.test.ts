@@ -1,19 +1,19 @@
 import { isLink } from '@/lib/isLink'
 
 describe('isLink', () => {
-  it('returns true for a valid https URL', () => {
+  it('有効な https URL の場合は true を返す', () => {
     expect(isLink('https://example.com')).toBe(true)
   })
 
-  it('returns false for a plain string', () => {
+  it('通常の文字列の場合は false を返す', () => {
     expect(isLink('hello world')).toBe(false)
   })
 
-  it('returns false for a URL without protocol', () => {
+  it('プロトコルのない URL の場合は false を返す', () => {
     expect(isLink('example.com')).toBe(false)
   })
 
-  it('returns true for a URL with path and query', () => {
+  it('パスとクエリを含む URL の場合は true を返す', () => {
     expect(isLink('https://x.com/user?lang=jp')).toBe(true)
   })
 })
